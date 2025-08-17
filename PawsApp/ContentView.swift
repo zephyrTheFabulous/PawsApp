@@ -31,12 +31,23 @@ struct ContentView: View {
                       .fontWeight(.light)
                       .padding(.vertical, 16)
                     Spacer()
-                  }
-                }
+                  } //: VS
+                  .frame(
+                    minWidth: 0,
+                    maxWidth: .infinity,
+                    minHeight: 0,
+                    maxHeight: .infinity
+                  )
+                  .background(.ultraThinMaterial)
+                  .clipShape(.rect(cornerRadius: 8))
+                } //: NAVLINK
+                .foregroundStyle(.primary)
               } //: LOOP
             }
-          }
+          } //: LAZYV
+          .padding(.horizontal, 16)
         } //: SCROLL
+        .navigationTitle(pets.isEmpty ? "" : "Paws")
         .overlay {
           if pets.isEmpty {
             CustomContentUnavailableView(
