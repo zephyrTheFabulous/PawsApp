@@ -6,17 +6,20 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		296408AA2E5236E30098E186 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 296408A62E5236E30098E186 /* Assets.xcassets */; };
+		296408AB2E5236E30098E186 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296408A72E5236E30098E186 /* ContentView.swift */; };
+		296408AC2E5236E30098E186 /* PawsAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296408A82E5236E30098E186 /* PawsAppApp.swift */; };
+		296408AE2E52377B0098E186 /* Pet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296408AD2E52377B0098E186 /* Pet.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		296408982E5236D40098E186 /* PawsApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PawsApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		296408A62E5236E30098E186 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		296408A72E5236E30098E186 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		296408A82E5236E30098E186 /* PawsAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PawsAppApp.swift; sourceTree = "<group>"; };
+		296408AD2E52377B0098E186 /* Pet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		2964089A2E5236D40098E186 /* PawsApp */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = PawsApp;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		296408952E5236D40098E186 /* Frameworks */ = {
@@ -32,7 +35,7 @@
 		2964088F2E5236D40098E186 = {
 			isa = PBXGroup;
 			children = (
-				2964089A2E5236D40098E186 /* PawsApp */,
+				296408A92E5236E30098E186 /* PawsApp */,
 				296408992E5236D40098E186 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +46,25 @@
 				296408982E5236D40098E186 /* PawsApp.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		296408A92E5236E30098E186 /* PawsApp */ = {
+			isa = PBXGroup;
+			children = (
+				296408A62E5236E30098E186 /* Assets.xcassets */,
+				296408A82E5236E30098E186 /* PawsAppApp.swift */,
+				296408A72E5236E30098E186 /* ContentView.swift */,
+				296408AF2E5238C40098E186 /* Model */,
+			);
+			path = PawsApp;
+			sourceTree = "<group>";
+		};
+		296408AF2E5238C40098E186 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				296408AD2E52377B0098E186 /* Pet.swift */,
+			);
+			path = Model;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,9 +81,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				2964089A2E5236D40098E186 /* PawsApp */,
 			);
 			name = PawsApp;
 			packageProductDependencies = (
@@ -109,6 +128,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				296408AA2E5236E30098E186 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +139,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				296408AE2E52377B0098E186 /* Pet.swift in Sources */,
+				296408AB2E5236E30098E186 /* ContentView.swift in Sources */,
+				296408AC2E5236E30098E186 /* PawsAppApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
