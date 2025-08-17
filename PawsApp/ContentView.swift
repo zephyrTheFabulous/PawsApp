@@ -13,13 +13,20 @@ struct ContentView: View {
   @Query private var pets: [Pet] // used to fetch all instances of attached model from storage
 
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+      NavigationStack {
+        ScrollView {
+          EmptyView()
+        } //: SCROLL
+        .overlay {
+          if pets.isEmpty {
+            CustomContentUnavailableView(
+              icon: "dog.circle",
+              title: "No Photo",
+              description: "Add a photo to get started."
+            )
+          }
         }
-        .padding()
+      }
     }
 }
 
