@@ -11,6 +11,7 @@
 		296408AB2E5236E30098E186 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296408A72E5236E30098E186 /* ContentView.swift */; };
 		296408AC2E5236E30098E186 /* PawsAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296408A82E5236E30098E186 /* PawsAppApp.swift */; };
 		296408AE2E52377B0098E186 /* Pet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296408AD2E52377B0098E186 /* Pet.swift */; };
+		296408B12E523B390098E186 /* CustomContentUnavailableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296408B02E523B390098E186 /* CustomContentUnavailableView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,7 @@
 		296408A72E5236E30098E186 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		296408A82E5236E30098E186 /* PawsAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PawsAppApp.swift; sourceTree = "<group>"; };
 		296408AD2E52377B0098E186 /* Pet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pet.swift; sourceTree = "<group>"; };
+		296408B02E523B390098E186 /* CustomContentUnavailableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomContentUnavailableView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -54,6 +56,7 @@
 				296408A62E5236E30098E186 /* Assets.xcassets */,
 				296408A82E5236E30098E186 /* PawsAppApp.swift */,
 				296408A72E5236E30098E186 /* ContentView.swift */,
+				296408B22E523B3B0098E186 /* Components */,
 				296408AF2E5238C40098E186 /* Model */,
 			);
 			path = PawsApp;
@@ -65,6 +68,14 @@
 				296408AD2E52377B0098E186 /* Pet.swift */,
 			);
 			path = Model;
+			sourceTree = "<group>";
+		};
+		296408B22E523B3B0098E186 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				296408B02E523B390098E186 /* CustomContentUnavailableView.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -141,6 +152,7 @@
 			files = (
 				296408AE2E52377B0098E186 /* Pet.swift in Sources */,
 				296408AB2E5236E30098E186 /* ContentView.swift in Sources */,
+				296408B12E523B390098E186 /* CustomContentUnavailableView.swift in Sources */,
 				296408AC2E5236E30098E186 /* PawsAppApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
