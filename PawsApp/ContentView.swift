@@ -80,5 +80,5 @@ struct ContentView: View {
 
 #Preview("Sample date") {
   ContentView()
-    .modelContainer(Pet.preview) // to retrieve sample data from the model context
+    .modelContainer(Pet.preview) // to retrieve sample data from the model context via @Query
 }
