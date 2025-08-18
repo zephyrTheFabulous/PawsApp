@@ -7,9 +7,12 @@
 
 import SwiftUI
 import SwiftData
+import PhotosUI
 
 struct EditPetView: View {
   @Bindable var pet: Pet
+  @State private var photosPickerItem: PhotosPickerItem? // storage for a Photos Picker item to save the user’s selection and an image property to store the loaded asset.
+
 
   var body: some View {
     Form {
@@ -17,6 +20,11 @@ struct EditPetView: View {
       if let imageData = pet.photo {
         if let image = UIImage(data: imageData) { // if image data is valid
           Image(uiImage: image)
+            .resizable()
+            .scaledToFit()
+          .clipShape(.rect(cornerRadius: 8))
+          .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: 300)
+          .padding(.top)
         }
       } else { // if no photo is present
         CustomContentUnavailableView(
@@ -27,6 +35,14 @@ struct EditPetView: View {
         .padding(.top, 16)
       }
         //MARK: - PHOTO PICKER
+      PhotosPicker(
+        selection: $photosPickerItem,
+        matching: .images) {
+          Label("Select a Photo", systemImage: "photo.badge.plus")
+            .frame(minWidth: 0, maxWidth: .infinity)
+        }
+        .listRowSeparator(.hidden)
+
 
         //MARK: - TEXT FIELD
       TextField("Name", text: $pet.name) // name input
@@ -48,6 +64,14 @@ struct EditPetView: View {
       .buttonStyle(.borderedProminent)
       .listRowSeparator(.hidden)
       .padding(.bottom, 16)
+    } //: FORM
+    .listStyle(.plain)
+    .navigationTitle("Edit \(pet.name)")
+    .navigationBarTitleDisplayMode(.inline)
+    .onChange(of: photosPickerItem) {
+      Task {
+        pet.photo = try? await photosPickerItem?.loadTransferable(type: Data.self)
+      } // method attempts to load an instance of the data type we specified from the photos picker item provider
     }
   }
 }
