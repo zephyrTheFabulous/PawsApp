@@ -12,6 +12,7 @@ struct ContentView: View {
   @Environment(\.modelContext) var modelContext //modelContext is used for queries and model operations
   @Query private var pets: [Pet] // used to fetch all instances of attached model from storage. Query retrieves pet names from temporary storage
   @State private var path: [Pet] = [] // can't initialize if array is empty(has only type)
+  @State private var isEditing = false
 
   let layout = [
     GridItem(.flexible(minimum: 120)),
@@ -20,6 +21,7 @@ struct ContentView: View {
 
     // new pet object with default pet name and inserts it into context
   func addPet() {
+    isEditing = false
     let pet = Pet(name: "Best Friend")
     modelContext.insert(pet)
     path = [pet]
@@ -63,6 +65,27 @@ struct ContentView: View {
                 )
                 .background(.ultraThinMaterial)
                 .clipShape(.rect(cornerRadius: 8))
+                .overlay(alignment: .topTrailing) {
+                  if isEditing {
+                    Menu {
+                      Button("Delete", systemImage: "trash", role: .destructive) {
+                        withAnimation {
+                          modelContext.delete(pet)
+                          try? modelContext.save()
+                        }
+                      }
+                    } label: {
+                      Image(systemName: "trash.circle.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 36, height: 36)
+                        .foregroundStyle(.red)
+                        .symbolRenderingMode(.multicolor)
+                        .padding()
+                    }
+
+                  }
+                }
               } //: NAVLINK
               .foregroundStyle(.primary)
             } //: LOOP
@@ -76,6 +99,15 @@ struct ContentView: View {
         destination: EditPetView.init
       )
       .toolbar {
+        ToolbarItem(placement: .topBarLeading) {
+          Button {
+            withAnimation {
+              isEditing.toggle()
+            }
+          } label: {
+            Image(systemName: "slider.horizontal.3")
+          }
+        }
         ToolbarItem(placement: .topBarTrailing) {
           Button("Add a New Pet", systemImage: "plus.circle") {
             addPet()
