@@ -1,9 +1,9 @@
-//
-//  ContentView.swift
-//  PawsApp
-//
-//  Created by Anthony on 17/8/25.
-//
+  //
+  //  ContentView.swift
+  //  PawsApp
+  //
+  //  Created by Anthony on 17/8/25.
+  //
 
 import SwiftUI
 import SwiftData
@@ -11,74 +11,96 @@ import SwiftData
 struct ContentView: View {
   @Environment(\.modelContext) var modelContext //modelContext is used for queries and model operations
   @Query private var pets: [Pet] // used to fetch all instances of attached model from storage. Query retrieves pet names from temporary storage
+  @State private var path: [Pet] = [] // can't initialize if array is empty(has only type)
 
   let layout = [
     GridItem(.flexible(minimum: 120)),
     GridItem(.flexible(minimum: 120))
   ]
 
-    var body: some View {
-      NavigationStack {
-        ScrollView {
-          LazyVGrid(columns: layout) {
-            GridRow {
-              ForEach(pets) { pet in
-                NavigationLink(destination: EmptyView()) {
-                  VStack {
-                    if let imageData = pet.photo {
-                      if let image = UIImage(data: imageData) { // if image data is valid
-                        Image(uiImage: image)
-                      }
-                    } else { // if no photo is present
-                      Image(systemName: "pawprint.circle")
+    // new pet object with default pet name and inserts it into context
+  func addPet() {
+    let pet = Pet(name: "Best Friend")
+    modelContext.insert(pet)
+    path = [pet]
+  }
+
+  var body: some View {
+    NavigationStack(path: $path) {
+      ScrollView {
+        LazyVGrid(columns: layout) {
+          GridRow {
+            ForEach(pets) { pet in
+              NavigationLink(value: pet) {
+                VStack {
+                  if let imageData = pet.photo {
+                    if let image = UIImage(data: imageData) { // if image data is valid
+                      Image(uiImage: image)
                         .resizable()
                         .scaledToFit()
-                        .padding(40)
-                        .foregroundStyle(.quaternary)
+                      .clipShape(.rect(cornerRadius: 8))
                     }
+                  } else { // if no photo is present
+                    Image(systemName: "pawprint.circle")
+                      .resizable()
+                      .scaledToFit()
+                      .padding(40)
+                      .foregroundStyle(.quaternary)
+                  }
 
-                    Spacer()
-                    Text(pet.name)
-                      .font(.title)
-                      .fontWeight(.light)
-                      .padding(.vertical, 16)
-                    Spacer()
-                  } //: VS
-                  .frame(
-                    minWidth: 0,
-                    maxWidth: .infinity,
-                    minHeight: 0,
-                    maxHeight: .infinity
-                  )
-                  .background(.ultraThinMaterial)
-                  .clipShape(.rect(cornerRadius: 8))
-                } //: NAVLINK
-                .foregroundStyle(.primary)
-              } //: LOOP
-            }
-          } //: LAZYV
-          .padding(.horizontal, 16)
-        } //: SCROLL
-        .navigationTitle(pets.isEmpty ? "" : "Paws")
-        .overlay {
-          if pets.isEmpty {
-            CustomContentUnavailableView(
-              icon: "dog.circle",
-              title: "No Photo",
-              description: "Add a photo to get started."
-            )
+                  Spacer()
+                  Text(pet.name)
+                    .font(.title)
+                    .fontWeight(.light)
+                    .padding(.vertical, 16)
+                  Spacer()
+                } //: VS
+                .frame(
+                  minWidth: 0,
+                  maxWidth: .infinity,
+                  minHeight: 0,
+                  maxHeight: .infinity
+                )
+                .background(.ultraThinMaterial)
+                .clipShape(.rect(cornerRadius: 8))
+              } //: NAVLINK
+              .foregroundStyle(.primary)
+            } //: LOOP
+          }
+        } //: LAZYV
+        .padding(.horizontal, 16)
+      } //: SCROLL
+      .navigationTitle(pets.isEmpty ? "" : "Paws")
+      .navigationDestination(
+        for: Pet.self,
+        destination: EditPetView.init
+      )
+      .toolbar {
+        ToolbarItem(placement: .topBarTrailing) {
+          Button("Add a New Pet", systemImage: "plus.circle") {
+            addPet()
           }
         }
-      } //: NAV
-    }
+      }
+      .overlay {
+        if pets.isEmpty {
+          CustomContentUnavailableView(
+            icon: "dog.circle",
+            title: "No Photo",
+            description: "Add a photo to get started."
+          )
+        }
+      }
+    } //: NAV
+  }
 }
 
 #Preview {
-    ContentView()
-    .modelContainer(for: Pet.self, inMemory: true) // to test visually
+  ContentView()
+  .modelContainer(for: Pet.self, inMemory: true) // to test visually
 }
 
 #Preview("Sample date") {
   ContentView()
-    .modelContainer(Pet.preview) // to retrieve sample data from the model context via @Query
+  .modelContainer(Pet.preview) // to retrieve sample data from the model context via @Query
 }
