@@ -10,6 +10,7 @@ import SwiftData
 import PhotosUI
 
 struct EditPetView: View {
+  @Environment(\.dismiss) private var dismiss
   @Bindable var pet: Pet
   @State private var photosPickerItem: PhotosPickerItem? // storage for a Photos Picker item to save the user’s selection and an image property to store the loaded asset.
 
@@ -53,7 +54,7 @@ struct EditPetView: View {
 
         //MARK: - BUTTON
       Button {
-
+        dismiss()
       } label: {
         Text("Save")
           .font(.title3)
@@ -68,6 +69,7 @@ struct EditPetView: View {
     .listStyle(.plain)
     .navigationTitle("Edit \(pet.name)")
     .navigationBarTitleDisplayMode(.inline)
+    .navigationBarBackButtonHidden()
     .onChange(of: photosPickerItem) {
       Task {
         pet.photo = try? await photosPickerItem?.loadTransferable(type: Data.self)

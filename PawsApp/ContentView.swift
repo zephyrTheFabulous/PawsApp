@@ -100,7 +100,7 @@ struct ContentView: View {
   .modelContainer(for: Pet.self, inMemory: true) // to test visually
 }
 
-#Preview("Sample date") {
+#Preview("Sample data") {
   ContentView()
   .modelContainer(Pet.preview) // to retrieve sample data from the model context via @Query
 }
